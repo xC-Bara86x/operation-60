@@ -133,6 +133,12 @@ function checkAnswer(){
  if(m.id===8){document.getElementById("nextBtn").hidden=false;document.getElementById("nextBtn").textContent="TRESOR ÖFFNEN →";return}
  const clue=document.createElement("p");clue.innerHTML="<strong>NÄCHSTER EINSATZ:</strong><br>"+m.clue;document.getElementById("missionContent").appendChild(clue);
  document.getElementById("scanNextBtn").hidden=false;
+
+ const nextSound=document.getElementById("nextMissionSound");
+ if(nextSound){
+  nextSound.currentTime=0;
+  nextSound.play().catch(()=>{});
+ }
 }
 function nextAction(){if(currentMission===7){show("final");return}show("scanner");startScanner()}
 function buildAdmin(){
