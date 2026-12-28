@@ -121,6 +121,11 @@ function checkAnswer(){
  }
  const fb=document.getElementById("missionFeedback");
  if(!good){fb.className="message incorrect";fb.textContent="Noch nicht ganz, Agentin! Prüfe deine Antworten und versuche es erneut. Die Einsatzleitung glaubt an dich.";return}
+  const successSound=document.getElementById("missionSuccessSound");
+ if(successSound){
+  successSound.currentTime=0;
+  successSound.play().catch(()=>{});
+ }
  fb.className="message correct";fb.textContent="✓ "+m.success;
  if(!state.completed.includes(m.id))state.completed.push(m.id);
  state.unlocked=Math.max(state.unlocked,m.id);saveState();
