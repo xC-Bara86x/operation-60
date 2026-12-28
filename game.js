@@ -121,10 +121,22 @@ function checkAnswer(){
  }
  const fb=document.getElementById("missionFeedback");
  if(!good){fb.className="message incorrect";fb.textContent="Noch nicht ganz, Agentin! Prüfe deine Antworten und versuche es erneut. Die Einsatzleitung glaubt an dich.";return}
-  const successSound=document.getElementById("missionSuccessSound");
+  c const successSound=document.getElementById("missionSuccessSound");
+ const nextSound=document.getElementById("nextMissionSound");
+
  if(successSound){
   successSound.currentTime=0;
-  successSound.play().catch(()=>{});
+  successSound.play().then(()=>{
+   successSound.onended=()=>{
+    if(nextSound){
+     nextSound.currentTime=0;
+     nextSound.play().catch(()=>{});
+    }
+   };
+  }).catch(()=>{});
+ }else if(nextSound){
+  nextSound.currentTime=0;
+  nextSound.play().catch(()=>{});
  }
  fb.className="message correct";fb.textContent="✓ "+m.success;
  if(!state.completed.includes(m.id))state.completed.push(m.id);
@@ -134,11 +146,7 @@ function checkAnswer(){
  const clue=document.createElement("p");clue.innerHTML="<strong>NÄCHSTER EINSATZ:</strong><br>"+m.clue;document.getElementById("missionContent").appendChild(clue);
  document.getElementById("scanNextBtn").hidden=false;
 
- const nextSound=document.getElementById("nextMissionSound");
- if(nextSound){
-  nextSound.currentTime=0;
-  nextSound.play().catch(()=>{});
- }
+ 
 }
 function nextAction(){if(currentMission===7){show("final");return}show("scanner");startScanner()}
 function buildAdmin(){
