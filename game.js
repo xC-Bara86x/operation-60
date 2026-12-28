@@ -47,8 +47,19 @@ function updateProgress(){
 }
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
 function start(){show("scanner");startScanner()}
-function stopScanner(){if(scanner){scanner.stop().catch(()=>{});scanner.clear().catch(()=>{});scanner=null}}
-function startScanner(){
+function stopScanner(){
+ if(scanner){
+  const oldScanner=scanner;
+  scanner=null;
+  try{
+   if(oldScanner.isScanning){
+    oldScanner.stop().then(()=>oldScanner.clear()).catch(()=>{});
+   }else{
+    oldScanner.clear().catch(()=>{});
+   }
+  }catch(e){}
+ }
+}function startScanner(){
  const msg=document.getElementById("scanMessage");
  if(!window.Html5Qrcode){msg.textContent="QR-Scanner konnte nicht geladen werden. Bitte Internetverbindung prüfen oder Code manuell eingeben.";return}
  scanner=new Html5Qrcode("reader");
