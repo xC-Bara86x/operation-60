@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171326">
+  <title>OPERATION 60 – Die Jagd nach dem Schatz</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">◆</span><span> SPECIAL OPERATIONS</span></div>
+    </header>
+
+    <main>
+      <section id="home" class="screen active">
+        <div class="hero">
+          <div class="classified">GEHEIMSTUFE 60 · NUR FÜR AGENTIN</div>
+          <div class="emblem">60</div>
+          <h1>OPERATION <span>60</span></h1>
+          <p class="subtitle">DIE JAGD NACH DEM 100-EURO-SCHATZ</p>
+          <div class="status-card">
+            <div class="status-line"><span>MISSIONEN</span><strong>08</strong></div>
+            <div class="status-line"><span>HAUPTGEWINN</span><strong class="gold">100 €</strong></div>
+            <div class="progress-track"><div id="homeProgress" class="progress-fill"></div></div>
+            <p id="homeProgressText" class="muted center">0 von 8 Missionen abgeschlossen</p>
+          </div>
+          <button class="primary-btn" id="startBtn">MISSION STARTEN <span>→</span></button>
+          <button class="text-btn" id="continueBtn" hidden>MISSION FORTSETZEN</button>
+          <p class="tiny">Ein Abenteuer. Acht Prüfungen. Ein Schatz.</p>
+        </div>
+      </section>
+
+      <section id="scanner" class="screen">
+        <div class="section-head">
+          <div class="eyebrow">EINGANGSKONTROLLE</div>
+          <h2>QR-CODE SCANNEN</h2>
+          <p>Finde den versteckten Code in der Wohnung und halte ihn vor die Kamera.</p>
+        </div>
+        <div id="reader" class="reader"></div>
+        <div id="scanMessage" class="message">Kamera wird vorbereitet. Bitte erlaube den Kamerazugriff.</div>
+        <button class="secondary-btn" id="manualBtn">Code manuell eingeben</button>
+        <button class="text-btn" id="backHomeBtn">Zurück zum Start</button>
+      </section>
+
+      <section id="mission" class="screen">
+        <div class="mission-top">
+          <span id="missionNumber" class="mission-number">MISSION 01</span>
+          <span class="eyebrow">GEHEIME AKTE</span>
+        </div>
+        <div class="progress-track"><div id="missionProgress" class="progress-fill"></div></div>
+        <div class="mission-art" id="missionIcon">📺</div>
+        <div class="eyebrow" id="missionRoom">WOHNZIMMER</div>
+        <h2 id="missionTitle">Akte Reality-TV</h2>
+        <p id="missionIntro" class="mission-intro"></p>
+        <div id="missionContent" class="question-card"></div>
+        <div id="missionFeedback" class="message" aria-live="polite"></div>
+        <button class="primary-btn" id="checkBtn">ANTWORT PRÜFEN</button>
+        <button class="secondary-btn" id="nextBtn" hidden>WEITER ZUR NÄCHSTEN MISSION →</button>
+        <button class="text-btn" id="scanNextBtn" hidden>NÄCHSTEN QR-CODE SCANNEN</button>
+      </section>
+
+      <section id="final" class="screen">
+        <div class="final-glow">✦</div>
+        <div class="classified">SICHERHEITSSTUFE: FREIGEGEBEN</div>
+        <div class="vault">🔐</div>
+        <h1>TRESOR<br><span>GEÖFFNET!</span></h1>
+        <p class="subtitle">MISSION 60 ERFOLGREICH ABGESCHLOSSEN</p>
+        <div class="win-card">
+          <div class="gold-label">DEINE BELOHNUNG</div>
+          <div class="prize">100 €</div>
+          <h2>TEMU-GUTSCHEIN</h2>
+          <p>60 Jahre Lebenserfahrung – und jetzt wird geshoppt!</p>
+        </div>
+        <p class="final-note">Du hast Zombies, Pferde, Bowling und acht geheime Prüfungen überstanden. Agent P konnte dich nicht aufhalten. Herzlichen Glückwunsch! ❤️</p>
+        <button class="primary-btn" id="finishBtn">MISSION ABSCHLIESSEN</button>
+      </section>
+
+      <section id="admin" class="screen">
+        <div class="section-head">
+          <div class="eyebrow">NUR FÜR DIE SPIELLEITUNG</div>
+          <h2>AGENTEN-KONTROLLZENTRALE</h2>
+          <p>Hier kannst du alle acht QR-Codes erzeugen und ausdrucken.</p>
+        </div>
+        <div class="notice">Wichtig: Erzeuge und drucke die QR-Codes erst, wenn die Webseite unter ihrer endgültigen HTTPS-Adresse veröffentlicht ist. Die Codes sind stationsgebunden und funktionieren nur in diesem Spiel.</div>
+        <div id="qrGrid" class="qr-grid"></div>
+        <div class="admin-actions">
+          <button class="primary-btn" id="printBtn">ALLE QR-CODES DRUCKEN</button>
+          <button class="secondary-btn" id="resetBtn">SPIELSTAND ZURÜCKSETZEN</button>
+          <button class="text-btn" id="closeAdminBtn">Zurück</button>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>OPERATION 60</span><button id="adminAccess" class="footer-secret">Spielleitung</button></footer>
+  </div>
+
+  <dialog id="codeDialog">
+    <form method="dialog" class="dialog-inner">
+      <h2>Geheimcode eingeben</h2>
+      <p>Gib den Code ein, der auf deinem gefundenen Hinweis steht.</p>
+      <input id="manualCode" autocomplete="off" placeholder="z. B. OP60-01-..." />
+      <button class="primary-btn" id="submitManual" type="button">CODE PRÜFEN</button>
+      <button class="text-btn" value="cancel">Abbrechen</button>
+    </form>
+  </dialog>
+
+  <dialog id="pinDialog">
+    <form method="dialog" class="dialog-inner">
+      <h2>Spielleitung</h2>
+      <p>Bitte PIN eingeben.</p>
+      <input id="adminPin" inputmode="numeric" type="password" maxlength="8" placeholder="PIN" />
+      <button class="primary-btn" id="submitPin" type="button">ÖFFNEN</button>
+      <button class="text-btn" value="cancel">Abbrechen</button>
+    </form>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
