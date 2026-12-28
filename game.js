@@ -175,7 +175,6 @@ function checkAnswer(){
 
 
  
-}
 function nextAction(){if(currentMission===7){show("final");return}show("scanner");startScanner()}
 function buildAdmin(){
  const grid=document.getElementById("qrGrid");grid.innerHTML="";
