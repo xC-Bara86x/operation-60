@@ -181,7 +181,22 @@ if(successSound){
 
 
  
-function nextAction(){if(currentMission===7){show("final");return}show("scanner");startScanner()}
+function nextAction(){
+ if(currentMission===7){
+  show("final");
+
+  const finalSound=document.getElementById("finalSuccessSound");
+  if(finalSound){
+   finalSound.currentTime=0;
+   finalSound.play().catch(()=>{});
+  }
+
+  return;
+ }
+
+ show("scanner");
+ startScanner();
+}
 function buildAdmin(){
  const grid=document.getElementById("qrGrid");grid.innerHTML="";
  MISSIONS.forEach((m,i)=>{
