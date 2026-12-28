@@ -137,7 +137,7 @@ document.getElementById("backHomeBtn").addEventListener("click",()=>{stopScanner
 document.getElementById("checkBtn").addEventListener("click",checkAnswer);
 document.getElementById("scanNextBtn").addEventListener("click",nextAction);
 document.getElementById("nextBtn").addEventListener("click",()=>show("final"));
-document.getElementById("finishBtn").addEventListener("click",()=>{alert("OPERATION 60 erfolgreich abgeschlossen. Herzlichen Glückwunsch zum 60. Geburtstag!");show("home")});
+document.getElementById("finishBtn").addEventListener("click",()=>{alert("OPERATION 60 erfolgreich abgeschlossen. Herzlichen Glückwunsch zum 60. Geburtstag Mutti <3!");show("home")});
 document.getElementById("manualBtn").addEventListener("click",()=>document.getElementById("codeDialog").showModal());
 document.getElementById("submitManual").addEventListener("click",()=>{const v=document.getElementById("manualCode").value.trim();document.getElementById("codeDialog").close();stopScanner();handleCode(v)});
 document.getElementById("adminAccess").addEventListener("click",openAdmin);
