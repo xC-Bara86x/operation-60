@@ -48,7 +48,15 @@ function updateProgress(){
  document.getElementById("startBtn").textContent=n||state.unlocked?"WEITERSPIELEN →":"MISSION STARTEN →";
 }
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
-function start(){show("scanner");startScanner()}
+function start(){
+ const sound=document.getElementById("agentStartSound");
+ if(sound){
+  sound.currentTime=0;
+  sound.play().catch(()=>{});
+ }
+ show("scanner");
+ startScanner();
+}
 function stopScanner(){
  if(scanner){
   const oldScanner=scanner;
