@@ -3,32 +3,32 @@ const MISSIONS = [
   {q:"Welche Sendung handelt vom Familienleben auf einer Farm?",opts:["Unsere kleine Farm","The Walking Dead","Alte Talkshows"],a:0},
   {q:"Wo geht es um Zombies und ums Überleben?",opts:["Unsere kleine Farm","The Walking Dead","Alte Talkshows"],a:1},
   {q:"Wo streiten Menschen vor laufenden Kameras?",opts:["Unsere kleine Farm","The Walking Dead","Alte Talkshows"],a:2}
- ],success:"Beeindruckend! Deine Trash-TV-Kenntnisse sind erschreckend gut. Agent P behauptet übrigens, er hätte alle Folgen mitgeschaut. Die Ermittler zweifeln daran.",clue:"Dein nächster Einsatzort ist dort, wo Zutaten zu Mahlzeiten werden. Suche in der Küche nach dem nächsten QR-Code."},
+ ],success:"Beeindruckend! Deine Trash-TV-Kenntnisse sind erschreckend gut. Agent Siggi behauptet übrigens, er hätte alle Folgen mitgeschaut. Die Ermittler zweifeln daran.",clue:"Dein nächster Einsatzort ist dort, wo Zutaten zu Mahlzeiten werden. Suche in der Küche nach dem nächsten QR-Code."},
  {id:2,room:"KÜCHE",title:"Masterchef 60+",icon:"🍳",intro:"Es wird heiß, Agentin! Beweise, dass du nicht nur die Küche im Griff hast, sondern auch die Nerven.",type:"multi",questions:[
   {q:"Aus Nudeln, Tomaten, Käse und Sahne kann man zum Beispiel machen …",opts:["Nudelauflauf","Pferdekuchen","Zombiesuppe"],a:0},
   {q:"Drei Töpfe stehen auf dem Herd. Einer ist perfekt, zwei sind misslungen. Wie viele gute Töpfe bleiben?",opts:["Einer","Zwei","Drei"],a:0},
-  {q:"Agent P fragt zum fünften Mal: „Wann gibt es Essen?“ Was ist die passende Antwort?",opts:["Frag die Wand, die weiß es vielleicht.","Ich habe noch gar nicht angefangen.","Heute kochst du."],a:0}
- ],success:"Küchenprüfung bestanden! Agent P wurde vorsorglich aus der Nähe des Kühlschranks entfernt.",clue:"Die nächste Spur führt zu einem Ort, an dem dir jeden Morgen jemand entgegenblickt – und zwar du selbst. Suche im Badezimmer."},
+  {q:"Agent Siggi fragt zum fünften Mal: „Wann gibt es Essen?“ Was ist die passende Antwort?",opts:["Frag die Wand, die weiß es vielleicht.","Ich habe noch gar nicht angefangen.","Heute kochst du."],a:0}
+ ],success:"Küchenprüfung bestanden! Agent Siggi wurde vorsorglich aus der Nähe des Kühlschranks entfernt.",clue:"Die nächste Spur führt zu einem Ort, an dem dir jeden Morgen jemand entgegenblickt – und zwar du selbst. Suche im Badezimmer."},
  {id:3,room:"BADEZIMMER",title:"Der Spiegel der Wahrheit",icon:"🪞",intro:"Ein Spiegel kann nicht lügen. Angeblich. Löse das Rätsel und beweise deinen Scharfsinn.",type:"text",question:"Ich zeige dir dein Gesicht, habe aber selbst keines. Ich sage nichts und verrate doch, ob du lächelst. Was bin ich?",answer:["spiegel"],placeholder:"Deine Antwort …",success:"Richtig! Der Spiegel bestätigt: eine Agentin mit Weitblick. Agent P sollte sich vielleicht auch öfter beraten lassen.",clue:"Jetzt geht es auf die Weide! Suche den nächsten QR-Code dort, wo du deinen Kopf zur Ruhe legst."},
  {id:4,room:"SCHLAFZIMMER",title:"Pferdegeflüster",icon:"🐴",intro:"Ein tierischer Informant hat drei Fragen hinterlassen. Nur echte Pferdekennerinnen kommen weiter.",type:"multi",questions:[
   {q:"Wie nennt man ein weibliches Pferd?",opts:["Stute","Hengst","Fohlen"],a:0},
   {q:"Wie nennt man ein junges Pferd?",opts:["Fohlen","Esel","Widder"],a:0},
   {q:"Was trägt ein Reiter normalerweise auf dem Pferderücken?",opts:["Sattel","Fernseher","Bratpfanne"],a:0}
- ],success:"Pferdeprüfung bestanden! Das Pferd wiehert anerkennend. Agent P hätte vermutlich „Pony“ angekreuzt.",clue:"Die nächste Spur verlangt eine ruhige Hand und ein gutes Auge. Suche im Flur nach dem Bowling-Hinweis."},
+ ],success:"Pferdeprüfung bestanden! Das Pferd wiehert anerkennend. Agent Siggi hätte vermutlich „Pony“ angekreuzt.",clue:"Die nächste Spur verlangt eine ruhige Hand und ein gutes Auge. Suche im Flur nach dem Bowling-Hinweis."},
  {id:5,room:"FLUR",title:"Strike oder Katastrophe?",icon:"🎳",intro:"Zeit für Bowling-Wissen! Hier zählt Präzision – nicht die Ausrede, dass die Bahn schief war.",type:"multi",questions:[
   {q:"Wie viele Pins stehen zu Beginn eines normalen Bowlingwurfs?",opts:["8","10","12"],a:1},
   {q:"Wie heißt es, wenn du alle zehn Pins mit dem ersten Wurf umwirfst?",opts:["Spare","Strike","Fehlwurf"],a:1},
   {q:"Beim ersten Wurf fallen 7 Pins, beim zweiten die restlichen 3. Wie heißt das?",opts:["Spare","Strike","Game Over"],a:0}
- ],success:"STRIKE! Die Bowling-Akte ist sauber. Agent P hat sich beim letzten Spiel angeblich nur wegen der Schuhe geschlagen gegeben.",clue:"Es wird gruselig. Suche den nächsten QR-Code wieder im Wohnzimmer – dort, wo die Fernbedienungen wohnen."},
+ ],success:"STRIKE! Die Bowling-Akte ist sauber. Agent Siggi hat sich beim letzten Spiel angeblich nur wegen der Schuhe geschlagen gegeben.",clue:"Es wird gruselig. Suche den nächsten QR-Code wieder im Wohnzimmer – dort, wo die Fernbedienungen wohnen."},
  {id:6,room:"WOHNZIMMER",title:"Zombie-Alarm",icon:"🧟",intro:"Die Zombie-Apokalypse ist ausgebrochen. Du darfst nur eine Begleitung und einen Gegenstand auswählen.",type:"multi",questions:[
-  {q:"Wen nimmst du als Begleitung mit?",opts:["Deinen Hund","Einen streitlustigen Zombie","Agent P beim Möbelaufbau"],a:0},
+  {q:"Wen nimmst du als Begleitung mit?",opts:["Deinen Hund","Einen streitlustigen Zombie","Agent Siggi beim Möbelaufbau"],a:0},
   {q:"Welcher Gegenstand ist in einer Zombie-Apokalypse am nützlichsten?",opts:["Eine volle Wasserflasche","Ein Kissen mit Pailletten","Die Fernsehzeitung von 2004"],a:0}
- ],success:"Du hast überlebt! Agent P wurde als Köder vorgeschlagen. Die Einsatzleitung prüft noch, ob das als Familienhumor durchgeht.",clue:"Ein tierischer Informant wartet. Suche den nächsten QR-Code dort, wo Hundefutter oder Leckerlis aufbewahrt werden."},
+ ],success:"Du hast überlebt! Agent Siggi wurde als Köder vorgeschlagen. Die Einsatzleitung prüft noch, ob das als Familienhumor durchgeht.",clue:"Ein tierischer Informant wartet. Suche den nächsten QR-Code dort, wo Hundefutter oder Leckerlis aufbewahrt werden."},
  {id:7,room:"KÜCHE",title:"Die tierische Spur",icon:"🐶",intro:"Der vierbeinige Informant hat eine Nachricht hinterlassen. Löse die Rätsel, um den letzten Tresorzugang zu erhalten.",type:"multi",questions:[
   {q:"Ich habe vier Beine, laufe aber nicht. Du stellst Dinge auf mich und isst manchmal daran. Was bin ich?",opts:["Tisch","Hund","Sattel"],a:0},
   {q:"Was ist bei einem Hund häufig ein Zeichen von Freude?",opts:["Schwanzwedeln","Steuererklärung","Geschirrspülen"],a:0},
   {q:"Welcher Sinn ist bei Hunden besonders ausgeprägt?",opts:["Geruchssinn","Sehsinn bei Dunkelheit wie eine Katze","Geschmack für Mathe"],a:0}
- ],success:"Tierische Spur erfolgreich verfolgt! Der Informant erhält eine Belohnung. Agent P bekommt vorerst nur einen skeptischen Blick.",clue:"Letzte Mission! Kehre in die Kommandozentrale zurück. Der finale QR-Code wartet im Wohnzimmer."},
+ ],success:"Tierische Spur erfolgreich verfolgt! Der Informant erhält eine Belohnung. Agent Siggi bekommt vorerst nur einen skeptischen Blick.",clue:"Letzte Mission! Kehre in die Kommandozentrale zurück. Der finale QR-Code wartet im Wohnzimmer."},
  {id:8,room:"WOHNZIMMER",title:"Der letzte Tresor",icon:"🔐",intro:"Du hast sieben Missionen bestanden. Der Tresor verlangt den letzten Zahlencode. Nutze zwei Informationen aus deinem bisherigen Abenteuer.",type:"text",question:"Setze dein Alter und die Anzahl der Bowling-Pins direkt hintereinander. Beispiel: Alter 60 und 10 Pins = 6010.",answer:["6010"],placeholder:"Vierstelligen Tresorcode eingeben …",success:"Code akzeptiert. Agentin 60, der Tresor gehört dir!",clue:""}
 ];
 
