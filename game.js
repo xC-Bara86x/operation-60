@@ -136,21 +136,22 @@ function checkAnswer(){
  }
 
  const successSound=document.getElementById("missionSuccessSound");
- const nextSound=document.getElementById("nextMissionSound");
+const nextSound=document.getElementById("nextMissionSound");
 
- if(successSound){
-  successSound.onended=()=>{
-   if(nextSound){
-    nextSound.currentTime=0;
-    nextSound.play().catch(()=>{});
-   }
-  };
-  successSound.currentTime=0;
-  successSound.play().catch(()=>{});
- }else if(nextSound){
-  nextSound.currentTime=0;
-  nextSound.play().catch(()=>{});
- }
+if(successSound){
+ successSound.onended=()=>{
+  if(m.id!==8 && nextSound){
+   nextSound.currentTime=0;
+   nextSound.play().catch(()=>{});
+  }
+ };
+ successSound.currentTime=0;
+ successSound.play().catch(()=>{});
+}else if(m.id!==8 && nextSound){
+ nextSound.currentTime=0;
+ nextSound.play().catch(()=>{});
+}
+  
 
  fb.className="message correct";
  fb.textContent="✓ "+m.success;
