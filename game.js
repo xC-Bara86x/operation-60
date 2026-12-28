@@ -29,7 +29,9 @@ const MISSIONS = [
   {q:"Was ist bei einem Hund häufig ein Zeichen von Freude?",opts:["Schwanzwedeln","Steuererklärung","Geschirrspülen"],a:0},
   {q:"Welcher Sinn ist bei Hunden besonders ausgeprägt?",opts:["Geruchssinn","Sehsinn bei Dunkelheit wie eine Katze","Geschmack für Mathe"],a:0}
  ],success:"Tierische Spur erfolgreich verfolgt! Der Informant erhält eine Belohnung. Agent Siggi bekommt vorerst nur einen skeptischen Blick.",clue:"Letzte Mission! Kehre in die Kommandozentrale zurück. Der finale QR-Code wartet im Wohnzimmer."},
- {id:8,room:"WOHNZIMMER",title:"Der letzte Tresor",icon:"🔐",intro:"Du hast sieben Missionen bestanden. Der Tresor verlangt den letzten Zahlencode. Nutze zwei Informationen aus deinem bisherigen Abenteuer.",type:"text",question:"Setze dein Alter und die Anzahl der Bowling-Pins direkt hintereinander. Beispiel: Alter 60 und 10 Pins = 6010.",answer:["6010"],placeholder:"Vierstelligen Tresorcode eingeben …",success:"Code akzeptiert. Agentin 60, der Tresor gehört dir!",clue:""}
+ 
+{id:8,room:"WOHNZIMMER",title:"Der letzte Tresor",icon:"🔐",intro:"Du hast sieben Missionen bestanden. Doch der letzte Tresor verlangt dein ganzes Wissen aus den bisherigen Einsätzen. Vier Hinweise führen dich zum geheimen Zahlencode.",type:"text",question:"Die letzte Sicherheitsstufe ist aktiviert!\n\n1. Wie viele Buchstaben hat das Lösungswort der Spiegel-Mission?\n2. Bilde die Quersumme der Anzahl aller Bowling-Pins.\n3. Wie viele Beine hat ein Pferd?\n4. Wie viele Beine hat ein Hund?\n\nSetze die vier Ergebnisse in der richtigen Reihenfolge zusammen. Nur dann öffnet sich der Tresor!",answer:["7144"],placeholder:"Vierstelligen Tresorcode eingeben …",success:"ZUGRIFF GEWÄHRT! Der Tresor öffnet sich. Agentin 60, du hast die gesamte Operation erfolgreich abgeschlossen!",clue:""}
+
 ];
 
 const TOKENS = ["OP60-01-REALITY-7KQ","OP60-02-KOCHEN-4PX","OP60-03-SPIEGEL-9LM","OP60-04-PFERD-2RT","OP60-05-BOWLING-8CN","OP60-06-ZOMBIE-5VA","OP60-07-HUND-3JD","OP60-08-TRESOR-6BW"];
