@@ -130,11 +130,16 @@ function checkAnswer(){
  const fb=document.getElementById("missionFeedback");
 
  if(!good){
+  const wrongSound=document.getElementById("wrongAnswerSound");
+  if(wrongSound){
+    wrongSound.currentTime=0;
+    wrongSound.play().catch(()=>{});
+  }
+
   fb.className="message incorrect";
   fb.textContent="Noch nicht ganz, Agentin! Prüfe deine Antworten und versuche es erneut. Die Einsatzleitung glaubt an dich.";
   return;
- }
-
+}
  const successSound=document.getElementById("missionSuccessSound");
 const nextSound=document.getElementById("nextMissionSound");
 
