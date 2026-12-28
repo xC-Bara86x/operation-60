@@ -111,40 +111,68 @@ function openMission(idx){
    const input=document.createElement("input");input.className="answer-input";input.id="freeAnswer";input.placeholder=m.placeholder||"Antwort eingeben";c.appendChild(input);
  }
 }
+
 function checkAnswer(){
- const m=MISSIONS[currentMission];let good=true;
+ const m=MISSIONS[currentMission];
+ let good=true;
+
  if(m.type==="multi"){
-  m.questions.forEach((q,qi)=>{const selected=document.querySelector(`input[name="q${qi}"]:checked`);if(!selected||Number(selected.value)!==q.a)good=false});
+  m.questions.forEach((q,qi)=>{
+   const selected=document.querySelector(`input[name="q${qi}"]:checked`);
+   if(!selected||Number(selected.value)!==q.a)good=false;
+  });
  }else{
-  const v=(document.getElementById("freeAnswer").value||"").toLowerCase().trim().replace(/[.!?]/g,"");
+  const v=(document.getElementById("freeAnswer").value||"")
+   .toLowerCase().trim().replace(/[.!?]/g,"");
   good=m.answer.includes(v);
  }
+
  const fb=document.getElementById("missionFeedback");
- if(!good){fb.className="message incorrect";fb.textContent="Noch nicht ganz, Agentin! Prüfe deine Antworten und versuche es erneut. Die Einsatzleitung glaubt an dich.";return}
-  c const successSound=document.getElementById("missionSuccessSound");
+
+ if(!good){
+  fb.className="message incorrect";
+  fb.textContent="Noch nicht ganz, Agentin! Prüfe deine Antworten und versuche es erneut. Die Einsatzleitung glaubt an dich.";
+  return;
+ }
+
+ const successSound=document.getElementById("missionSuccessSound");
  const nextSound=document.getElementById("nextMissionSound");
 
  if(successSound){
+  successSound.onended=()=>{
+   if(nextSound){
+    nextSound.currentTime=0;
+    nextSound.play().catch(()=>{});
+   }
+  };
   successSound.currentTime=0;
-  successSound.play().then(()=>{
-   successSound.onended=()=>{
-    if(nextSound){
-     nextSound.currentTime=0;
-     nextSound.play().catch(()=>{});
-    }
-   };
-  }).catch(()=>{});
+  successSound.play().catch(()=>{});
  }else if(nextSound){
   nextSound.currentTime=0;
   nextSound.play().catch(()=>{});
  }
- fb.className="message correct";fb.textContent="✓ "+m.success;
+
+ fb.className="message correct";
+ fb.textContent="✓ "+m.success;
+
  if(!state.completed.includes(m.id))state.completed.push(m.id);
- state.unlocked=Math.max(state.unlocked,m.id);saveState();
+ state.unlocked=Math.max(state.unlocked,m.id);
+ saveState();
+
  document.getElementById("checkBtn").hidden=true;
- if(m.id===8){document.getElementById("nextBtn").hidden=false;document.getElementById("nextBtn").textContent="TRESOR ÖFFNEN →";return}
- const clue=document.createElement("p");clue.innerHTML="<strong>NÄCHSTER EINSATZ:</strong><br>"+m.clue;document.getElementById("missionContent").appendChild(clue);
+
+ if(m.id===8){
+  document.getElementById("nextBtn").hidden=false;
+  document.getElementById("nextBtn").textContent="TRESOR ÖFFNEN →";
+  return;
+ }
+
+ const clue=document.createElement("p");
+ clue.innerHTML="<strong>NÄCHSTER EINSATZ:</strong><br>"+m.clue;
+ document.getElementById("missionContent").appendChild(clue);
  document.getElementById("scanNextBtn").hidden=false;
+}
+
 
  
 }
